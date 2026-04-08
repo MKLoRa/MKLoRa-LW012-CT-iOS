@@ -193,7 +193,7 @@ MKAETabBarControllerDelegate>
     [self.dataList removeAllObjects];
     [self.tableView reloadData];
     //刷新顶部设备数量
-    [self.titleLabel setText:[NSString stringWithFormat:@"DEVICE(%@)",[NSString stringWithFormat:@"%ld",(long)self.dataList.count]]];
+    self.defaultTitle = [NSString stringWithFormat:@"DEVICE(%@)",[NSString stringWithFormat:@"%ld",(long)self.dataList.count]];
     [self.refreshIcon.layer addAnimation:[MKCustomUIAdopter refreshAnimation:2.f] forKey:@"mk_refreshAnimationKey"];
     [self scanTimerRun];
 }
@@ -261,7 +261,7 @@ MKAETabBarControllerDelegate>
             timeInterval = currentInterval;
             if (self.isNeedRefresh) {
                 [self.tableView reloadData];
-                [self.titleLabel setText:[NSString stringWithFormat:@"DEVICE(%@)",[NSString stringWithFormat:@"%ld",(long)self.dataList.count]]];
+                self.defaultTitle = [NSString stringWithFormat:@"DEVICE(%@)",[NSString stringWithFormat:@"%ld",(long)self.dataList.count]];
                 self.isNeedRefresh = NO;
             }
         }
@@ -447,7 +447,7 @@ MKAETabBarControllerDelegate>
 - (void)loadSubViews {
     [self.view setBackgroundColor:RGBCOLOR(237, 243, 250)];
     [self.rightButton setImage:LOADICON(@"MKLoRaWAN-AE", @"MKAEScanController", @"ae_scanRightAboutIcon.png") forState:UIControlStateNormal];
-    self.titleLabel.text = @"DEVICE(0)";
+    self.defaultTitle = @"DEVICE(0)";
     UIView *topView = [[UIView alloc] init];
     topView.backgroundColor = RGBCOLOR(237, 243, 250);
     [self.view addSubview:topView];
