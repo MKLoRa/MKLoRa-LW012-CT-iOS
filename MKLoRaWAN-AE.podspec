@@ -74,6 +74,7 @@ TODO: Add long description of the pod here.
     ss.dependency 'HHTransition'
     ss.dependency 'MLInputDodger'
     ss.dependency 'NordicDFU', '4.16.0'
+    ss.dependency 'MKIotDMApp/LoginManager'
   end
   
 end
