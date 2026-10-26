@@ -1,0 +1,1 @@
+../DatabaseManager/LogDatabase/MKAELogDatabaseManager.h
