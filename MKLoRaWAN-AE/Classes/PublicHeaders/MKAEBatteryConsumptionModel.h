@@ -1,1 +1,0 @@
-../Functions/BatteryConsumptionPage/Model/MKAEBatteryConsumptionModel.h
