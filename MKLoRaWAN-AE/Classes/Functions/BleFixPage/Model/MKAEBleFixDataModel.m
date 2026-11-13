@@ -10,8 +10,16 @@
 
 #import "MKMacroDefines.h"
 
+#import <UIKit/UIKit.h>
+
 #import "MKAEInterface.h"
 #import "MKAEInterface+MKAEConfig.h"
+
+#import "MKFilterByMacController.h"
+#import "MKFilterByAdvNameController.h"
+#import "MKAEFilterByMacModel.h"
+#import "MKAEFilterByAdvNameModel.h"
+#import "MKAEFilterByRawDataController.h"
 
 @interface MKAEBleFixDataModel ()
 
@@ -22,6 +30,84 @@
 @end
 
 @implementation MKAEBleFixDataModel
+
+- (instancetype)init {
+    self = [super init];
+    if (self) {
+        _pageTitle = @"Bluetooth Fix";
+        _saveIconName = @"ae_slotSaveIcon";
+    }
+    return self;
+}
+
+#pragma mark - MKAEFilterBleFixProtocol
+
+- (NSArray<NSString *> *)priorityDataList {
+    return @[@"Time Priority", @"RSSI Priority"];
+}
+
+- (NSArray<NSString *> *)relationshipDataList {
+    return @[@"Null",
+             @"Only MAC",
+             @"Only ADV Name",
+             @"Only Raw Data",
+             @"ADV Name & Raw Data",
+             @"MAC & ADV Name & Raw Data",
+             @"ADV Name | Raw Data"];
+}
+
+- (void)timeoutTextFieldValueChanged:(NSString *)value {
+    self.timeout = value;
+}
+
+- (void)numberOfMACTextFieldValueChanged:(NSString *)value {
+    self.number = value;
+}
+
+- (void)priorityChanged:(NSInteger)dataListIndex {
+    self.priority = dataListIndex;
+}
+
+- (void)rssiSliderValueChanged:(NSInteger)value {
+    self.rssi = value;
+}
+
+- (void)relationshipChanged:(NSInteger)dataListIndex {
+    self.relationship = dataListIndex;
+}
+
+- (void)pushFilterByMACControllerWithNav:(UINavigationController *)nav {
+    MKFilterByMacController *vc = [[MKFilterByMacController alloc] init];
+    MKAEFilterByMacModel *model = [[MKAEFilterByMacModel alloc] init];
+    model.pageTitle = @"Filter by MAC";
+    vc.protocol = model;
+    [nav pushViewController:vc animated:YES];
+}
+
+- (void)pushFilterByAdvNameControllerWithNav:(UINavigationController *)nav {
+    MKFilterByAdvNameController *vc = [[MKFilterByAdvNameController alloc] init];
+    MKAEFilterByAdvNameModel *model = [[MKAEFilterByAdvNameModel alloc] init];
+    model.pageTitle = @"Filter by ADV Name";
+    vc.protocol = model;
+    [nav pushViewController:vc animated:YES];
+}
+
+- (void)pushFilterByRawDataControllerWithNav:(UINavigationController *)nav {
+    MKAEFilterByRawDataController *vc = [[MKAEFilterByRawDataController alloc] init];
+    [nav pushViewController:vc animated:YES];
+}
+
+- (BOOL)hasPayloadContentsSection {
+    return NO;
+}
+
+- (NSString *)payloadContentsTitle {
+    return @"";
+}
+
+- (void)pushPayloadContentsControllerWithNav:(UINavigationController *)nav {
+    // AE 不支持 Report Contents Selection。
+}
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
