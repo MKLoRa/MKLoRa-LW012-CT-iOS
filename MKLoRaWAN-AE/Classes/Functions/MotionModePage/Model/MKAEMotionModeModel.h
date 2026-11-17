@@ -7,10 +7,11 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "MKLoRaMotionModePageProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAEMotionModeModel : NSObject
+@interface MKAEMotionModeModel : NSObject<MKLoRaMotionModePageProtocol>
 
 @property (nonatomic, assign)BOOL fixOnStart;
 
