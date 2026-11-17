@@ -21,8 +21,10 @@
 
 #import "MKAEDownlinkController.h"
 #import "MKAEVibrationController.h"
-#import "MKAEManDownController.h"
+#import "MKLoRaManDownController.h"
 #import "MKAETamperAlarmController.h"
+
+#import "MKAEManDownDataModel.h"
 
 @interface MKAEAuxiliaryController ()<UITableViewDelegate,
 UITableViewDataSource>
@@ -65,7 +67,8 @@ UITableViewDataSource>
     }
     if (indexPath.section == 0 && indexPath.row == 2) {
         //ManDown Detection
-        MKAEManDownController *vc = [[MKAEManDownController alloc] init];
+        MKLoRaManDownController *vc = [[MKLoRaManDownController alloc] init];
+        vc.protocol = [[MKAEManDownDataModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

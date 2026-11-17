@@ -8,6 +8,8 @@
 
 #import "MKAEAboutModel.h"
 
+#import "MKMacroDefines.h"
+
 @implementation MKAEAboutModel
 
 - (instancetype)init {
@@ -16,6 +18,14 @@
         self.firmwareLabel = @"FW Version:V1.0";
     }
     return self;
+}
+
+- (UIImage *)aboutIcon {
+    return LOADICON(@"MKLoRaWAN-AE", @"MKAEAboutModel", @"ae_aboutIcon.png");
+}
+
+- (UIImage *)bottomIcon {
+    return LOADICON(@"MKLoRaWAN-AE", @"MKAEAboutModel", @"ae_aboutBottomIcon.png");
 }
 
 @end
