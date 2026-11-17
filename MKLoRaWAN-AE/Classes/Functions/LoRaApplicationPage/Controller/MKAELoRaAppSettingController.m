@@ -26,4 +26,9 @@
     [self.navigationController pushViewController:vc animated:YES];
 }
 
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-AE", @"MKAELoRaAppSettingController", @"ae_slotSaveIcon.png") forState:UIControlStateNormal];
+}
+
 @end
