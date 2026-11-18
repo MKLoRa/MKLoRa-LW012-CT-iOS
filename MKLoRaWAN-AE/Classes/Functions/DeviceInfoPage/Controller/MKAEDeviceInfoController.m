@@ -12,7 +12,8 @@
 
 #import "MKAEUpdateController.h"
 #import "MKAESelftestController.h"
-#import "MKAEDebuggerController.h"
+#import "MKLoRaDebuggerController.h"
+#import "MKAEDebuggerModel.h"
 #import "MKAEBatteryConsumptionController.h"
 
 @interface MKAEDeviceInfoController ()<UITableViewDelegate>
@@ -48,8 +49,10 @@
     }
     if (indexPath.section == 6 && indexPath.row == 0) {
         //Debugger Mode
-        MKAEDebuggerController *vc = [[MKAEDebuggerController alloc] init];
-        vc.macAddress = self.protocol.macAddress;
+        MKLoRaDebuggerController *vc = [[MKLoRaDebuggerController alloc] init];
+        MKAEDebuggerModel *debuggerModel = [[MKAEDebuggerModel alloc] init];
+        debuggerModel.macAddress = self.protocol.macAddress;
+        vc.protocol = debuggerModel;
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
