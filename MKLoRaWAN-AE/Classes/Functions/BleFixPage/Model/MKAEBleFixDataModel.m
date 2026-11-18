@@ -40,7 +40,7 @@
     return self;
 }
 
-#pragma mark - MKAEFilterBleFixProtocol
+#pragma mark - MKFilterBleFixProtocol
 
 - (NSArray<NSString *> *)priorityDataList {
     return @[@"Time Priority", @"RSSI Priority"];
