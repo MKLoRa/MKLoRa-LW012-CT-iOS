@@ -10,9 +10,10 @@
 
 #import "MKAELoRaPageModel.h"
 #import "MKLoRaApplicationController.h"
+#import "MKLoRaFullSettingController.h"
 
 #import "MKAELoRaAppSettingModel.h"
-#import "MKAELoRaSettingController.h"
+#import "MKAELoRaSettingModel.h"
 
 @implementation MKAELoRaController
 
@@ -32,7 +33,7 @@
 #pragma mark - Subclass Override
 
 - (void)pushToLoRaSettingPage {
-    MKAELoRaSettingController *vc = [[MKAELoRaSettingController alloc] init];
+    MKLoRaFullSettingController *vc = [[MKLoRaFullSettingController alloc] initWithProtocol:[[MKAELoRaSettingModel alloc] init]];
     [self.navigationController pushViewController:vc animated:YES];
 }
 
