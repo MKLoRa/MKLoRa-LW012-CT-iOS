@@ -12,6 +12,7 @@
 
 #import "MKAEInterface.h"
 #import "MKAEInterface+MKAEConfig.h"
+#import "MKAEMessageTypeController.h"
 
 @interface MKAELoRaAppSettingModel ()
 
@@ -148,6 +149,11 @@
         _readQueue = dispatch_queue_create("LoRaAppSettingQueue", DISPATCH_QUEUE_SERIAL);
     }
     return _readQueue;
+}
+
+- (void)pushToMessageTypePageFromController:(UIViewController *)controller {
+    MKAEMessageTypeController *vc = [[MKAEMessageTypeController alloc] init];
+    [controller.navigationController pushViewController:vc animated:YES];
 }
 
 @end
