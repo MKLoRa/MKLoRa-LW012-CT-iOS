@@ -398,11 +398,7 @@
 
 - (BOOL)configRegion {
     __block BOOL success = NO;
-    NSInteger region = self.deviceRegion;
-    if (region > 1) {
-        region += 3;
-    }
-    [MKAEInterface ae_configRegion:region sucBlock:^{
+    [MKAEInterface ae_configRegion:self.deviceRegion sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
