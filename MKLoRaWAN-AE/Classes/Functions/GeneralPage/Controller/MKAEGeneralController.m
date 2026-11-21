@@ -25,12 +25,20 @@
 #import "MKAEGeneralPageModel.h"
 
 #import "MKAEDeviceModeController.h"
-#import "MKAEAuxiliaryController.h"
+#import "MKLoRaAuxiliaryController.h"
 #import "MKLoRaAxisSettingController.h"
 #import "MKLoRaBleSettingsController.h"
 
 #import "MKAEAxisSettingDataModel.h"
 #import "MKAEBleSettingsModel.h"
+
+#import "MKLoRaDownlinkController.h"
+#import "MKAEDownlinkModel.h"
+#import "MKLoRaVibrationController.h"
+#import "MKAEVibrationDataModel.h"
+#import "MKLoRaManDownController.h"
+#import "MKAEManDownDataModel.h"
+#import "MKAETamperAlarmController.h"
 
 @interface MKAEGeneralController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -107,7 +115,28 @@ MKTextFieldCellDelegate>
     }
     if (indexPath.section == 1 && indexPath.row == 0) {
         //Auxiliary Operation
-        MKAEAuxiliaryController *vc = [[MKAEAuxiliaryController alloc] init];
+        NSArray *rows = @[
+            [MKLoRaAuxiliaryRowModel rowWithTitle:@"Downlink For Position" tapHandler:^(UIViewController *fromViewController) {
+                MKLoRaDownlinkController *vc = [[MKLoRaDownlinkController alloc] init];
+                vc.protocol = [[MKAEDownlinkModel alloc] init];
+                [fromViewController.navigationController pushViewController:vc animated:YES];
+            }],
+            [MKLoRaAuxiliaryRowModel rowWithTitle:@"Shock Detection" tapHandler:^(UIViewController *fromViewController) {
+                MKLoRaVibrationController *vc = [[MKLoRaVibrationController alloc] init];
+                vc.protocol = [[MKAEVibrationDataModel alloc] init];
+                [fromViewController.navigationController pushViewController:vc animated:YES];
+            }],
+            [MKLoRaAuxiliaryRowModel rowWithTitle:@"ManDown Detection" tapHandler:^(UIViewController *fromViewController) {
+                MKLoRaManDownController *vc = [[MKLoRaManDownController alloc] init];
+                vc.protocol = [[MKAEManDownDataModel alloc] init];
+                [fromViewController.navigationController pushViewController:vc animated:YES];
+            }],
+            [MKLoRaAuxiliaryRowModel rowWithTitle:@"Tamper Alarm Function" tapHandler:^(UIViewController *fromViewController) {
+                MKAETamperAlarmController *vc = [[MKAETamperAlarmController alloc] init];
+                [fromViewController.navigationController pushViewController:vc animated:YES];
+            }],
+        ];
+        MKLoRaAuxiliaryController *vc = [[MKLoRaAuxiliaryController alloc] initWithRows:rows];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
@@ -287,7 +316,7 @@ MKTextFieldCellDelegate>
 #pragma mark - UI
 - (void)loadSubViews {
     self.defaultTitle = @"General Settings";
-    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-AE", @"MKAEGeneralController", @"ae_slotSaveIcon.png") forState:UIControlStateNormal];
+    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-AE", @"MKAEGeneralController", @"ae_slotSaveIcon@2x.png") forState:UIControlStateNormal];
     [self.view addSubview:self.tableView];
     [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.mas_equalTo(0);

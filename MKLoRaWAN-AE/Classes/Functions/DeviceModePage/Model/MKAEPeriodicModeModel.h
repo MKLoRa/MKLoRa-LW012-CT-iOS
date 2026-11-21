@@ -13,6 +13,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface MKAEPeriodicModeModel : NSObject<MKLoRaPeriodicModePageProtocol>
 
+@property (nonatomic, assign)NSInteger strategy;
+@property (nonatomic, copy)NSString *interval;
+
 @end
 
 NS_ASSUME_NONNULL_END
