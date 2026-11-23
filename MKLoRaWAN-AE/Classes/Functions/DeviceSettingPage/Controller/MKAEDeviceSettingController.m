@@ -30,7 +30,9 @@
 
 #import "MKAEDeviceSettingModel.h"
 
-#import "MKAESynDataController.h"
+#import "MKLoRaSynDataController.h"
+
+#import "MKAESynDataModel.h"
 #import "MKAEIndicatorSettingsController.h"
 #import "MKAEDeviceInfoController.h"
 #import "MKAEOnOffSettingsController.h"
@@ -119,7 +121,8 @@ MKTextFieldCellDelegate>
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 0 && indexPath.row == 0) {
         //Local Data Sync
-        MKAESynDataController *vc = [[MKAESynDataController alloc] init];
+        MKLoRaSynDataController *vc = [[MKLoRaSynDataController alloc] init];
+        vc.protocol = [[MKAESynDataModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
