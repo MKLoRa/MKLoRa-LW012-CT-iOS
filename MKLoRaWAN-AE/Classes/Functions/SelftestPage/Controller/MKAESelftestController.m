@@ -27,6 +27,7 @@
 
 @interface MKAESelftestController ()<UITableViewDelegate,
 UITableViewDataSource,
+MKTextFieldCellDelegate,
 MKAESelftestVoltageThresholdCellDelegate>
 
 @property (nonatomic, strong)MKBaseTableView *tableView;

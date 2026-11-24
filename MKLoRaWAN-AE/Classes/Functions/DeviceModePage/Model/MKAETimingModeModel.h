@@ -13,13 +13,7 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAETimingModeTimePointModel : NSObject<mk_ae_timingModeReportingTimePointProtocol>
-
-/// 0~23
-@property (nonatomic, assign)NSInteger hour;
-
-/// 0-59
-@property (nonatomic, assign)NSInteger minuteGear;
+@interface MKAETimingModeTimePointModel : MKLoRaTimingModeTimePointModel<mk_ae_timingModeReportingTimePointProtocol>
 
 @end
 
@@ -33,11 +27,11 @@ NS_ASSUME_NONNULL_BEGIN
  */
 @property (nonatomic, assign)NSInteger strategy;
 
-@property (nonatomic, strong)NSArray <MKAETimingModeTimePointModel *>*pointList;
+@property (nonatomic, strong)NSArray <MKLoRaTimingModeTimePointModel *>*pointList;
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 
-- (void)configData:(NSArray <MKAETimingModeTimePointModel *>*)pointList
+- (void)configData:(NSArray <MKLoRaTimingModeTimePointModel *>*)pointList
           sucBlock:(void (^)(void))sucBlock
        failedBlock:(void (^)(NSError *error))failedBlock;
 

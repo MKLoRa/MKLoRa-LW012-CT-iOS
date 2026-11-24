@@ -34,8 +34,10 @@
 
 #import "MKAESynDataModel.h"
 #import "MKAEIndicatorSettingsController.h"
-#import "MKAEDeviceInfoController.h"
+#import "MKLoRaDeviceInfoController.h"
 #import "MKAEOnOffSettingsController.h"
+
+#import "MKAEDeviceInfoModel.h"
 
 @interface MKAEDeviceSettingController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -140,7 +142,10 @@ MKTextFieldCellDelegate>
     }
     if (indexPath.section == 7 && indexPath.row == 0) {
         //Device Info
-        MKAEDeviceInfoController *vc = [[MKAEDeviceInfoController alloc] init];
+        MKLoRaDeviceInfoController *vc = [[MKLoRaDeviceInfoController alloc] init];
+        MKAEDeviceInfoModel *model = [[MKAEDeviceInfoModel alloc] init];
+        model.deviceInfoController = vc;
+        vc.protocol = model;
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

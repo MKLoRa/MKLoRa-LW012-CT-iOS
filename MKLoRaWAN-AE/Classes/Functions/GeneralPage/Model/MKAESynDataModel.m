@@ -56,7 +56,9 @@
 }
 
 - (void)keepAlive {
-    [MKAEInterface ae_readThreeAxisWakeupConditionsWithSucBlock:nil failedBlock:nil];
+    [MKAEInterface ae_readThreeAxisWakeupConditionsWithSucBlock:^(id  _Nonnull returnData) {
+    } failedBlock:^(NSError * _Nonnull error) {
+    }];
 }
 
 - (NSDictionary *)parseSynDataSummary:(NSString *)content {

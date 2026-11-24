@@ -25,7 +25,8 @@
 
 #import "MKFilterBleFixController.h"
 #import "MKAEBleFixDataModel.h"
-#import "MKAELCGpsFixController.h"
+#import "MKLoRaLCGpsFixController.h"
+#import "MKAELCGpsFixModel.h"
 #import "MKLoRaOutdoorFixController.h"
 #import "MKAEOutdoorFixModel.h"
 
@@ -106,7 +107,8 @@ mk_textSwitchCellDelegate>
     }
     if (indexPath.section == 0 && indexPath.row == 1) {
         //GPS Fix
-        MKAELCGpsFixController *vc = [[MKAELCGpsFixController alloc] init];
+        MKLoRaLCGpsFixController *vc = [[MKLoRaLCGpsFixController alloc] init];
+        vc.protocol = [[MKAELCGpsFixModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

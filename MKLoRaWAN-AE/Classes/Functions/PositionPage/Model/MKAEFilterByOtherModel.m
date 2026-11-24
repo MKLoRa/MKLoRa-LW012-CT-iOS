@@ -157,7 +157,7 @@
         [tempModel updateWithModel:model];
         [tempList addObject:tempModel];
     }
-    [MKAEInterface ae_configFilterByOtherConditions:tempList sucBlock:^{
+    [MKAEInterface ae_configFilterByOtherConditions:(NSArray<mk_ae_BLEFilterRawDataProtocol> *)tempList sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {

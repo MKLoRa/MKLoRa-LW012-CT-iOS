@@ -19,7 +19,8 @@
 #import "MKFilterByAdvNameController.h"
 #import "MKAEFilterByMacModel.h"
 #import "MKAEFilterByAdvNameModel.h"
-#import "MKAEFilterByRawDataController.h"
+#import "MKFilterByRawDataController.h"
+#import "MKAEFilterByRawDataModel.h"
 
 @interface MKAEBleFixDataModel ()
 
@@ -92,7 +93,8 @@
 }
 
 - (void)pushFilterByRawDataControllerWithNav:(UINavigationController *)nav {
-    MKAEFilterByRawDataController *vc = [[MKAEFilterByRawDataController alloc] init];
+    MKAEFilterByRawDataModel *model = [[MKAEFilterByRawDataModel alloc] init];
+    MKFilterByRawDataController *vc = [[MKFilterByRawDataController alloc] initWithProtocol:model];
     [nav pushViewController:vc animated:YES];
 }
 
