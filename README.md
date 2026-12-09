@@ -42,7 +42,7 @@ Swift Package Manager
 MKLoRaWAN-AE is available through Swift Package Manager. To install it, simply add the following line to your Package.swift dependencies:
 
 ```swift
-.package(url: "https://github.com/lovexiaoxia/MKLoRaWAN-AE.git", from: "0.1.0")
+.package(url: "https://github.com/MKLoRa/MKLoRa-LW012-CT-iOS.git", from: "1.0.0")
 ```
 
 Or add it via Xcode: File → Add Packages... and enter the repository URL.
